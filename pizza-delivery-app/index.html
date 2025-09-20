@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pizza Express - Fast Food, Fast Delivery</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Navigation -->
+      <nav class="navbar">
+        <div class="nav-brand">
+          <h1>
+            <img
+              src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/173/952/original/pizza-logo-design-template-illustration-free-vector.jpg?1758375199?w=40&h=40&fit=crop&crop=center"
+              alt="CrustDash Logo"
+              class="business-logo"
+            />
+            CrustDash
+          </h1>
+        </div>
+        <div class="nav-menu">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#menu" class="nav-link">Menu</a>
+          <a href="#cart" class="nav-link"
+            >Cart (<span id="cart-count">0</span>)</a
+          >
+        </div>
+      </nav>
+
+      <!-- Home Page -->
+      <div id="home" class="page active">
+        <header class="hero">
+          <video class="hero-video" autoplay muted loop playsinline>
+            <source src="3752507-hd_1920_1080_24fps.mp4" type="video/mp4" />
+            <source src="3752507-hd_1920_1080_24fps.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <h2>Fast Food, Fast Delivery</h2>
+            <p>Delicious pizzas delivered to your doorstep in minutes!</p>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+              <div class="search-icon-left">
+                <img src="icons8-search-bar-ios7-16.png" alt="Search" width="20" height="20">
+              </div>
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Search for delicious food..."
+                class="search-input"
+              />
+              <button id="search-btn" class="search-btn">
+                <img src="icons8-search-bar-ios7-16.png" alt="Search" width="20" height="20">
+              </button>
+            </div>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Categories -->
+        <section class="categories">
+          <h3>Categories</h3>
+          <div class="category-grid">
+            <div class="category-card active" data-category="pizza">
+              <div class="category-icon">
+                <img
+                  src="https://images.pexels.com/photos/4109077/pexels-photo-4109077.jpeg?w=120&h=120&fit=crop&crop=center"
+                  alt="Pizza"
+                  class="category-image"
+                />
+              </div>
+              <h4>Pizza</h4>
+            </div>
+            <div class="category-card" data-category="burger">
+              <div class="category-icon">
+                <img
+                  src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=120&h=120&fit=crop&crop=center"
+                  alt="Burger"
+                  class="category-image"
+                />
+              </div>
+              <h4>Burger</h4>
+            </div>
+            <div class="category-card" data-category="snack">
+              <div class="category-icon">
+                <img
+                  src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=120&h=120&fit=crop&crop=center"
+                  alt="Snacks"
+                  class="category-image"
+                />
+              </div>
+              <h4>Snack</h4>
+            </div>
+            <div class="category-card" data-category="drinks">
+              <div class="category-icon">
+                <img
+                  src="https://images.pexels.com/photos/8679422/pexels-photo-8679422.jpeg?w=120&h=120&fit=crop&crop=center"
+                  alt="Drinks"
+                  class="category-image"
+                />
+              </div>
+              <h4>Drinks</h4>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured Items -->
+        <section class="featured">
+          <h3>Featured Pizzas</h3>
+          <div class="item-grid" id="featured-items">
+            <!-- Items will be populated by JavaScript -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Menu Page -->
+      <div id="menu" class="page">
+        <h2>Our Menu</h2>
+        <div class="menu-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pizza">Pizza</button>
+          <button class="filter-btn" data-filter="burger">Burger</button>
+          <button class="filter-btn" data-filter="snack">Snack</button>
+          <button class="filter-btn" data-filter="drinks">Drinks</button>
+        </div>
+        <div class="item-grid" id="menu-items">
+          <!-- Menu items will be populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Cart/Order Summary Page -->
+      <div id="cart" class="page">
+        <h2>Order Summary</h2>
+        <div class="cart-content">
+          <div class="cart-items" id="cart-items">
+            <!-- Cart items will be populated by JavaScript -->
+          </div>
+          <div class="order-total">
+            <div class="total-row">
+              <span>Subtotal:</span>
+              <span id="subtotal">$0.00</span>
+            </div>
+            <div class="total-row">
+              <span>Delivery Fee:</span>
+              <span>$2.00</span>
+            </div>
+            <div class="total-row total-final">
+              <span>Total:</span>
+              <span id="total">$2.00</span>
+            </div>
+          </div>
+
+          <!-- Payment Methods -->
+          <div class="payment-methods">
+            <h3>Payment Method</h3>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cash" checked />
+                <span>💵 Cash on Delivery</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="paypal" />
+                <span>💳 PayPal</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- User Info -->
+          <div class="user-info">
+            <h3>Delivery Information</h3>
+            <p><strong>Name:</strong> Latoya Veum</p>
+            <p><strong>Address:</strong> 94311 Meagan Inlet Suite 386</p>
+          </div>
+
+          <button id="place-order-btn" class="place-order-btn">
+            Place Order
+          </button>
+        </div>
+      </div>
+
+      <!-- Delivery Tracking Page -->
+      <div id="tracking" class="page">
+        <h2>Delivery Tracking</h2>
+        <div class="tracking-content">
+          <div class="order-status">
+            <h3>Order #12345</h3>
+            <p class="status">🚚 Out for Delivery</p>
+            <p class="eta">Estimated Time: 25-30 minutes</p>
+          </div>
+
+          <div class="map-container">
+            <div class="map-placeholder">
+              <h4>🗺️ Delivery Route</h4>
+              <div class="route-info">
+                <div class="location start">
+                  <span class="marker">📍</span>
+                  <span>Pizza Express Restaurant</span>
+                </div>
+                <div class="route-line"></div>
+                <div class="location end">
+                  <span class="marker">🏠</span>
+                  <span>94311 Meagan Inlet Suite 386</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tracking-steps">
+            <div class="step completed">
+              <span class="step-icon">✅</span>
+              <span>Order Confirmed</span>
+            </div>
+            <div class="step completed">
+              <span class="step-icon">✅</span>
+              <span>Preparing</span>
+            </div>
+            <div class="step active">
+              <span class="step-icon">🚚</span>
+              <span>Out for Delivery</span>
+            </div>
+            <div class="step">
+              <span class="step-icon">📦</span>
+              <span>Delivered</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customization Modal -->
+      <div id="customization-modal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h3 id="modal-title">Customize Your Pizza</h3>
+          <div class="modal-body">
+            <div class="customization-section">
+              <h4>Size</h4>
+              <div class="size-options">
+                <label class="option">
+                  <input
+                    type="radio"
+                    name="size"
+                    value="small"
+                    data-price="0"
+                  />
+                  <span>Small (+$0.00)</span>
+                </label>
+                <label class="option">
+                  <input
+                    type="radio"
+                    name="size"
+                    value="medium"
+                    data-price="2"
+                    checked
+                  />
+                  <span>Medium (+$2.00)</span>
+                </label>
+                <label class="option">
+                  <input
+                    type="radio"
+                    name="size"
+                    value="large"
+                    data-price="4"
+                  />
+                  <span>Large (+$4.00)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="customization-section">
+              <h4>Extra Toppings</h4>
+              <div class="topping-options">
+                <label class="option">
+                  <input
+                    type="checkbox"
+                    name="toppings"
+                    value="cheese"
+                    data-price="1"
+                  />
+                  <span>Extra Cheese (+$1.00)</span>
+                </label>
+                <label class="option">
+                  <input
+                    type="checkbox"
+                    name="toppings"
+                    value="onion"
+                    data-price="0.5"
+                  />
+                  <span>Onion (+$0.50)</span>
+                </label>
+                <label class="option">
+                  <input
+                    type="checkbox"
+                    name="toppings"
+                    value="mushroom"
+                    data-price="1"
+                  />
+                  <span>Mushroom (+$1.00)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="modal-price">
+              <span>Total Price: $<span id="modal-price">8.50</span></span>
+            </div>
+
+            <button id="add-to-cart-btn" class="add-to-cart-btn">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
